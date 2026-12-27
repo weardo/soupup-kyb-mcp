@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.weardo/soupup-kyb-mcp",
   "title": "SoupUp Global KYB, Tax ID & Sanctions Verification MCP",
-  "description": "Free zero-auth remote MCP for deterministic B2B verification: GLEIF LEI (CC0), live EU VIES VAT, US SEC EDGAR EIN, US OFAC + UN + EU sanctions screening, and GSTIN/PAN/CIN/IBAN/EIN/ABN checksums.",
+  "description": "Free zero-auth KYB MCP: GLEIF LEI, live EU VIES VAT, SEC EIN, OFAC/UN/EU sanctions & GSTIN/IBAN",
   "repository": {
     "url": "https://github.com/weardo/soupup-kyb-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
