@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "soupup-kyb",
+  "account_id": "a421da34a2fdcfdc51b69da454210e22",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-27",
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  },
+  "r2_buckets": [
+    {
+      "binding": "DATA_BUCKET",
+      "bucket_name": "soupup-kyb-data"
+    }
+  ],
+  "services": [
+    { "binding": "PAY", "service": "soupup-pay" }
+  ],
+  "routes": [
+    { "pattern": "kyb.soupup.ai", "custom_domain": true }
+  ]
+}
