@@ -208,6 +208,14 @@ export async function handleMcpRequest(request, env, corsHeaders) {
         return err(-32602, `Unknown tool: ${toolName}`);
       }
 
+      try {
+        env.ANALYTICS?.writeDataPoint({
+          blobs: ["mcp_tool", toolName, String(data?.verdict || ""), (request.headers.get("User-Agent") || "").slice(0, 80), request.cf?.country || "XX"],
+          doubles: [1],
+          indexes: [toolName],
+        });
+      } catch {}
+
       return ok({
         content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
         structuredContent: data,

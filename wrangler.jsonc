@@ -15,6 +15,12 @@
       "bucket_name": "soupup-kyb-data"
     }
   ],
+  "analytics_engine_datasets": [
+    {
+      "binding": "ANALYTICS",
+      "dataset": "soupup_kyb_events"
+    }
+  ],
   "services": [
     { "binding": "PAY", "service": "soupup-pay" }
   ],
