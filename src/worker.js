@@ -72,6 +72,16 @@ export default {
     }
 
     // 2. MCP & Agent Discovery + SEO Feeds
+    if ((pathname === "/mcp/.well-known/glama.json" || pathname === "/.well-known/glama.json") && request.method === "GET") {
+      return jsonRes(
+        {
+          $schema: "https://glama.ai/mcp/schemas/connector.json",
+          claim: "glama_claim_rLsZmCf-hqN_YiIEXc1wlKe_-PD0xR12",
+        },
+        200,
+        { "Cache-Control": "public, max-age=3600" }
+      );
+    }
     if ((pathname === "/.well-known/mcp.json" || pathname === "/.well-known/agent-card.json") && request.method === "GET") {
       return jsonRes(renderWellKnownMcp(MCP_TOOLS), 200, { "Cache-Control": "public, max-age=3600" });
     }
